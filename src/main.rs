@@ -1,13 +1,22 @@
 use std::io::Write;
 use colored::Colorize;
 use ohhi::check_array;
+use crate::generateboard::create_all_good_boards;
 
 mod ohhi;
+mod generateboard;
+
 fn main() {
+    //play()
+    for i in 2..8 {
+        create_all_good_boards(2*i);
+    }
+}
+fn play() {
     let size = get_input("Pick board size multiple of 2: ");
     let mut message = "Welcome to Ohh1!".to_string();
-    let mut board = ohhi::generate_easily_solvable_board(size);
-    while true {
+    let mut board = generateboard::create_solvable_board(size);
+    loop {
         clear();
         println!("{}",message);
 
@@ -15,7 +24,7 @@ fn main() {
         let x = get_input("X position: ") -1;
         let y = get_input("Y position: ") -1;
         let state = get_input("State: ");
-        board = ohhi::update_board(board, x, y, state);
+        board = generateboard::update_board(board, x, y, state);
         let check = check_array(board.to_owned());
         if !check.0 {
             message = check.1;
